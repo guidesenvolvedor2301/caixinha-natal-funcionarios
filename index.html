@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102c20">
+<title>Caixinha de Natal dos Funcionários</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #102c20;
+    color: #fff;
+    min-height: 100vh;
+    padding: 25px 16px;
+}
+
+.container {
+    max-width: 480px;
+    margin: 20px auto;
+    background: #173b2b;
+    border: 1px solid #b99a55;
+    border-radius: 22px;
+    padding: 30px 22px;
+    text-align: center;
+    box-shadow: 0 15px 40px #0005;
+}
+
+.estrela {
+    color: #e5c477;
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    color: #e5c477;
+    font-size: 29px;
+    line-height: 1.25;
+    margin-bottom: 15px;
+}
+
+.subtitulo {
+    color: #f1e8d5;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.linha {
+    width: 65px;
+    height: 2px;
+    background: #c7a75c;
+    margin: 22px auto;
+}
+
+.mensagem {
+    color: #fff;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.destaque {
+    color: #e5c477;
+    font-weight: bold;
+}
+
+.cartao {
+    background: #f8f3e8;
+    color: #173b2b;
+    border-radius: 15px;
+    padding: 22px 15px;
+    margin-top: 20px;
+}
+
+.cartao h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.cartao p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.chave {
+    background: #fff;
+    border: 1px dashed #b99a55;
+    padding: 13px 8px;
+    border-radius: 9px;
+    color: #173b2b;
+    font-size: 13px;
+    word-break: break-all;
+    margin: 15px 0;
+}
+
+button {
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #c7a75c;
+    color: #102c20;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.aviso {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #e5c477;
+}
+
+.qrcode {
+    margin-top: 22px;
+    background: #fff;
+    color: #173b2b;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.qrcode h2 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.qrcode p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.rodape {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #d7c9a5;
+    line-height: 1.7;
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <div class="estrela">✦ 🎄 ✦</div>
+
+    <h1>Caixinha de Natal<br>dos Funcionários</h1>
+
+    <p class="subtitulo">
+        Um gesto de carinho faz toda a diferença!
+    </p>
+
+    <div class="linha"></div>
+
+    <p class="mensagem">
+        Neste Natal, convidamos você a participar
+        de um gesto de carinho e reconhecimento
+        a todos os funcionários que diariamente
+        dedicam seu trabalho e atenção ao nosso
+        condomínio.
+        <br><br>
+        Qualquer contribuição será muito bem-vinda.
+        <br><br>
+        <span class="destaque">
+            Agradecemos de coração!
+        </span>
+    </p>
+
+    <section class="cartao">
+
+        <h2>💚 Contribua com a nossa caixinha</h2>
+
+        <p>
+            Sua contribuição é uma demonstração
+            de carinho e valorização.
+        </p>
+
+        <div class="chave" id="chavePix">
+            f6553734-2469-4113-8fae-26d1c6652f3
+        </div>
+
+        <button onclick="copiarPix()">
+            📋 COPIAR CHAVE PIX
+        </button>
+
+        <p class="aviso" id="aviso">
+            Toque no botão para copiar a chave Pix.
+        </p>
+
+    </section>
+
+    <section class="qrcode">
+        <h2>📱 Pague pelo QR Code Pix</h2>
+        <p>
+            O QR Code de pagamento será disponibilizado
+            aqui para facilitar sua contribuição.
+        </p>
+    </section>
+
+    <div class="rodape">
+        ✨ Que o espírito natalino nos inspire
+        a compartilhar amor, gratidão e generosidade.
+        <br><br>
+        Feliz Natal! 🎄
+    </div>
+
+</main>
+
+<script>
+function copiarPix() {
+    const chave = "f6553734-2469-4113-8fae-26d1c6652f3";
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(chave)
+        .then(() => {
+            document.getElementById("aviso").innerText =
+            "✓ Chave Pix copiada com sucesso!";
+        })
+        .catch(() => copiarAlternativo(chave));
+    } else {
+        copiarAlternativo(chave);
+    }
+}
+
+function copiarAlternativo(chave) {
+    const campo = document.createElement("textarea");
+    campo.value = chave;
+    document.body.appendChild(campo);
+    campo.select();
+
+    try {
+        document.execCommand("copy");
+        document.getElementById("aviso").innerText =
+        "✓ Chave Pix copiada!";
+    } catch (erro) {
+        document.getElementById("aviso").innerText =
+        "Não foi possível copiar. Tente novamente.";
+    }
+
+    document.body.removeChild(campo);
+}
+</script>
+
+</body>
+</html>
